@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="汇金ETF份额监控盘：14只宽基ETF公开份额、变动、近25个交易日走势与专区小计。最新交易日2026-11-27。">
+<meta name="theme-color" content="#0b1118">
+<title>汇金ETF份额监控盘</title>
+<link rel="canonical" href="https://xuanaii.github.io/etf-huijin-monitor/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b26'/%3E%3Cpath d='M7 22h4v-7H7zm7 0h4V9h-4zm7 0h4v-9h-4z' fill='%23e6c98a'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #0b1118;
+  --panel: #121a24;
+  --panel-2: #182230;
+  --line: rgba(236, 226, 206, 0.12);
+  --line-strong: rgba(236, 226, 206, 0.22);
+  --text: #f4efe6;
+  --muted: #9aabbd;
+  --faint: #738398;
+  --gold: #e6c98a;
+  --gold-ink: #241b0d;
+  --up: #ff5d6c;
+  --down: #1fbf8a;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(980px 420px at 8% -12%, rgba(230, 201, 138, 0.09), transparent 58%),
+    radial-gradient(820px 420px at 100% -8%, rgba(90, 132, 168, 0.14), transparent 52%),
+    var(--bg);
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+button, input { font: inherit; color: inherit; }
+::selection { background: rgba(230, 201, 138, 0.28); }
+a { color: var(--gold); text-underline-offset: 2px; }
+a:hover { color: #f3e0b4; }
+.wrap { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+header.top {
+  padding: 28px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+}
+.brand { display: flex; gap: 14px; align-items: center; }
+.seal {
+  width: 52px; height: 52px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(230,201,138,0.16), rgba(230,201,138,0.04));
+  border: 1px solid rgba(230, 201, 138, 0.45);
+  box-shadow: inset 0 0 0 3px rgba(11, 17, 24, 0.55);
+  font-size: 24px;
+  line-height: 1;
+}
+h1 { font-size: 28px; line-height: 1.15; margin: 0 0 4px; font-weight: 680; letter-spacing: 0.01em; }
+.brand p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.meta { text-align: right; color: var(--muted); font-size: 13px; }
+.meta strong { display: block; color: var(--text); font-size: 18px; font-weight: 650; letter-spacing: 0.01em; }
+.meta span { display: block; }
+main { display: grid; gap: 22px; padding-bottom: 28px; }
+main > * { min-width: 0; }
+.kpis {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.kpi, .panel, .zone {
+  background: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.012));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.kpi { padding: 14px 14px 12px; min-width: 0; }
+.kpi h3, .zone-h h3, .panel h2 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.kpi .v {
+  margin: 8px 0 2px;
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.kpi.hero .v { color: #f7f3ea; }
+.kpi .s { margin: 0; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.flat, .level { color: var(--text); }
+.kpi .s.up { color: var(--up); }
+.kpi .s.down { color: var(--down); }
+.panel { padding: 16px 16px 14px; }
+.panel-h, .table-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px 18px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.panel h2 { font-size: 16px; color: var(--text); letter-spacing: 0; }
+.panel .lead { margin: 6px 0 0; color: var(--muted); font-size: 13px; max-width: 760px; }
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.seg button.on { background: var(--gold); color: var(--gold-ink); font-weight: 680; }
+.seg button:focus-visible, .chart-box:focus-visible, a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: 12px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.readout .date { color: var(--gold); font-weight: 650; }
+.readout .level { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+.readout .unit, .readout .dod { color: var(--muted); }
+.chart-box { position: relative; margin-top: 4px; }
+canvas { display: block; width: 100%; touch-action: none; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  list-style: none;
+  padding: 10px 2px 0;
+  margin: 0;
+}
+.legend li { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.legend i { width: 10px; height: 10px; border-radius: 99px; display: block; }
+.legend b { color: var(--text); font-weight: 650; }
+.scrub { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 8px; color: var(--faint); font-size: 12px; }
+input[type="range"] { width: 100%; accent-color: #e6c98a; }
+.zones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.zone { padding: 14px 14px 12px; border-top: 2px solid var(--accent); }
+.zone-h { display: flex; justify-content: space-between; align-items: baseline; }
+.zone-h h3 { color: var(--text); font-size: 16px; letter-spacing: 0; }
+.zone-h span { color: var(--faint); font-size: 12px; }
+.zone-shares { margin: 8px 0 2px; display: flex; align-items: baseline; gap: 6px; }
+.zone-shares b { font-size: 30px; letter-spacing: -0.03em; font-weight: 720; font-variant-numeric: tabular-nums; }
+.zone-shares span, .spark-caps { color: var(--faint); font-size: 12px; }
+.spark { display: block; width: 100%; height: 46px; margin-top: 4px; }
+.spark-caps { display: flex; justify-content: space-between; margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
+.zone-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin: 0; }
+.zm dt { color: var(--faint); font-size: 12px; }
+.zm dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.table-h { align-items: center; }
+.table-wrap { overflow-x: auto; margin: 0 -4px; max-width: 100%; }
+table { width: 100%; min-width: 1040px; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
+thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: #16202c;
+  color: var(--muted);
+  font-weight: 620;
+  font-size: 12.5px;
+  text-align: right;
+}
+thead th:first-child, thead th:nth-child(2), thead th:nth-child(3),
+td.name, th.zone-name, td:nth-child(2), td:nth-child(3) { text-align: left; }
+.name { font-weight: 620; }
+.abbr { display: block; color: var(--faint); font-size: 11.5px; font-weight: 450; }
+.code { color: var(--muted); }
+.ex {
+  font-style: normal;
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #d5deea;
+  background: rgba(255,255,255,0.06);
+}
+th.zone-name { color: var(--gold); font-weight: 650; }
+tr.sub td, tr.sub th { background: rgba(230, 201, 138, 0.06); font-weight: 680; }
+tr.grand td, tr.grand th {
+  background: #243044;
+  font-weight: 720;
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 rgba(230, 201, 138, 0.55);
+}
+tbody tr:hover td, tbody tr:hover th { background: rgba(255,255,255,0.035); }
+tr.sub:hover td, tr.sub:hover th { background: rgba(230, 201, 138, 0.09); }
+tr.grand:hover td, tr.grand:hover th { background: rgba(230, 201, 138, 0.16); }
+.note { color: var(--faint); font-size: 12.5px; margin: 10px 2px 0; }
+footer.foot {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto 36px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 14px;
+}
+.block {
+  background: rgba(18, 26, 36, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+.block h2 { margin: 0 0 8px; font-size: 15px; }
+.block a { overflow-wrap: anywhere; }
+.block p, .block li { color: var(--muted); font-size: 13px; }
+.block ul { margin: 0; padding-left: 18px; }
+.block li + li { margin-top: 6px; }
+.disclaimer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  background: rgba(230, 201, 138, 0.07);
+  color: var(--text);
+}
+@media (max-width: 1180px) {
+  .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .zones { grid-template-columns: 1fr 1fr; }
+  footer.foot { grid-template-columns: 1fr; }
+}
+.swipe-hint { display: none; }
+@media (max-width: 780px) {
+  .wrap, footer.foot { width: min(100% - 20px, 1240px); }
+  header.top { flex-direction: column; align-items: flex-start; padding-top: 18px; }
+  .meta { text-align: left; }
+  h1 { font-size: 24px; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .zones { grid-template-columns: 1fr; }
+  .panel-h, .table-h { flex-direction: column; }
+  .readout .level { font-size: 24px; }
+  .swipe-hint { display: block; }
+  table { min-width: 760px; font-size: 12.5px; }
+  th, td { padding: 8px 7px; }
+  td.name { white-space: normal; min-width: 7.5em; }
+  thead th:first-child, th.zone-name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #16202c;
+  }
+  thead th:first-child { z-index: 3; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">汇</div>
+      <div>
+        <h1>汇金ETF份额监控盘</h1>
+        <p>14 只宽基 ETF 的公开份额 · 申购赎回变动，不是持仓确认</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>最新交易日</span>
+      <strong>2026-11-27</strong>
+      <span>上一交易日 2026-11-26</span>
+      <span>抓取 2026-11-28 14:53:44 · Asia/Shanghai</span>
+      <span>净值 / 收盘价补齐 15:11:08</span>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="kpi-title">
+      <h2 id="kpi-title" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">全部合计</h2>
+      <div class="kpis"><article class="kpi hero"><h3>最新份额</h3><p class="v">4258.83</p><p class="s">亿份 · 14只合计</p></article><article class="kpi up"><h3>当日变动</h3><p class="v">+94.64</p><p class="s up">+2.27% · 较2026-11-26</p></article><article class="kpi up"><h3>近5日</h3><p class="v">+343.10</p><p class="s up">亿份 · 自2026-11-20</p></article><article class="kpi up"><h3>近20日</h3><p class="v">+1397.20</p><p class="s up">亿份 · 自2026-10-30</p></article><article class="kpi down"><h3>较年初</h3><p class="v">-590.57</p><p class="s down">亿份 · 自2026-01-05</p></article><article class="kpi level"><h3>为年初份额</h3><p class="v">87.82%</p><p class="s">最新 / 年初 · 水平</p></article><article class="kpi hero"><h3>规模</h3><p class="v">11350.04</p><p class="s">亿元 · 份额 × 当日净值</p></article></div>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-title">
+      <div class="panel-h">
+        <div>
+          <h2 id="chart-title">近 25 个交易日份额</h2>
+          <p class="lead" id="chart-summary">近25个交易日（2026-10-26 至 2026-11-27）14只合计份额从 2711.63 亿份到 4258.83 亿份。这25个交易日各专区均已齐。</p>
+        </div>
+        <div class="seg" role="group" aria-label="图表范围">
+          <button type="button" class="on" data-mode="total" aria-pressed="true">合计</button>
+          <button type="button" data-mode="zones" aria-pressed="false">分专区</button>
+          <button type="button" data-mode="all" aria-pressed="false">合计与分专区</button>
+        </div>
+      </div>
+      <div class="readout" aria-live="polite">
+        <span class="date" id="ro-date">2026-11-27</span>
+        <span class="level" id="ro-level">4258.83</span>
+        <span class="unit" id="ro-unit">亿份</span>
+        <span class="dod up" id="ro-dod">较前一日 +94.64</span>
+      </div>
+      <div class="chart-box" id="chart-box" tabindex="0" aria-describedby="chart-summary">
+        <canvas id="chart" width="1000" height="340"></canvas>
+      </div>
+      <ul class="legend" id="legend"></ul>
+      <label class="scrub"><span>拖动看每日</span><input id="scrub" type="range" min="0" max="24" value="24" aria-label="选择交易日"></label>
+      <p class="note" id="chart-note">纵轴单位是亿份。合计视图按这 25 天的区间放大；叠加分专区时纵轴从 0 起，用来比较绝对规模。</p>
+    </section>
+
+    <section aria-labelledby="zone-title">
+      <div class="panel-h" style="margin:0 2px 10px">
+        <div>
+          <h2 id="zone-title">专区小计</h2>
+          <p class="lead">每个专区是成分相加。为年初是水平（最新 / 2026-01-05），不是涨跌幅。卡片里的细线是该专区近 25 个交易日份额。</p>
+        </div>
+      </div>
+      <div class="zones"><article class="zone" style="--accent:#7eb6ff" data-zone="上证50"><header class="zone-h"><h3>上证50</h3><span>1只</span></header><p class="zone-shares"><b>255.95</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 38.10 L14.71 37.78 L27.92 38.34 L41.12 38.91 L54.33 38.90 L67.54 37.60 L80.75 28.98 L93.96 29.29 L107.17 29.63 L120.38 29.31 L133.58 28.55 L146.79 28.13 L160.00 28.38 L173.21 29.14 L186.42 29.61 L199.62 28.83 L212.83 28.99 L226.04 28.94 L239.25 28.51 L252.46 10.59 L265.67 10.01 L278.88 10.57 L292.08 7.52 L305.29 7.44 L318.50 7.09 L318.50 46.00 L1.50 46.00 Z" fill="#7eb6ff" opacity="0.18"></path><path d="M1.50 38.10 L14.71 37.78 L27.92 38.34 L41.12 38.91 L54.33 38.90 L67.54 37.60 L80.75 28.98 L93.96 29.29 L107.17 29.63 L120.38 29.31 L133.58 28.55 L146.79 28.13 L160.00 28.38 L173.21 29.14 L186.42 29.61 L199.62 28.83 L212.83 28.99 L226.04 28.94 L239.25 28.51 L252.46 10.59 L265.67 10.01 L278.88 10.57 L292.08 7.52 L305.29 7.44 L318.50 7.09" fill="none" stroke="#7eb6ff" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="7.09" r="2.6" fill="#7eb6ff"></circle></svg><p class="spark-caps"><span>10-26 126.57</span><span>11-27 255.95</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="up">+1.47  +0.58%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+14.61</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+132.73</dd></div><div class="zm"><dt>较年初</dt><dd class="down">-309.94</dd></div><div class="zm"><dt>为年初</dt><dd class="level">45.23%</dd></div><div class="zm"><dt>规模</dt><dd class="level">756.66 亿元</dd></div></dl></article><article class="zone" style="--accent:#e6c98a" data-zone="沪深300"><header class="zone-h"><h3>沪深300</h3><span>3只</span></header><p class="zone-shares"><b>1129.05</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 38.91 L14.71 37.89 L27.92 37.59 L41.12 36.59 L54.33 35.28 L67.54 33.05 L80.75 28.18 L93.96 25.88 L107.17 25.68 L120.38 25.34 L133.58 25.31 L146.79 25.61 L160.00 25.98 L173.21 26.30 L186.42 26.53 L199.62 24.86 L212.83 23.01 L226.04 21.11 L239.25 17.74 L252.46 14.04 L265.67 13.40 L278.88 13.79 L292.08 9.12 L305.29 8.59 L318.50 7.09 L318.50 46.00 L1.50 46.00 Z" fill="#e6c98a" opacity="0.18"></path><path d="M1.50 38.91 L14.71 37.89 L27.92 37.59 L41.12 36.59 L54.33 35.28 L67.54 33.05 L80.75 28.18 L93.96 25.88 L107.17 25.68 L120.38 25.34 L133.58 25.31 L146.79 25.61 L160.00 25.98 L173.21 26.30 L186.42 26.53 L199.62 24.86 L212.83 23.01 L226.04 21.11 L239.25 17.74 L252.46 14.04 L265.67 13.40 L278.88 13.79 L292.08 9.12 L305.29 8.59 L318.50 7.09" fill="none" stroke="#e6c98a" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="7.09" r="2.6" fill="#e6c98a"></circle></svg><p class="spark-caps"><span>10-26 703.03</span><span>11-27 1129.05</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="up">+20.03  +1.81%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+93.07</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+377.40</dd></div><div class="zm"><dt>较年初</dt><dd class="down">-895.82</dd></div><div class="zm"><dt>为年初</dt><dd class="level">55.76%</dd></div><div class="zm"><dt>规模</dt><dd class="level">4679.77 亿元</dd></div></dl></article><article class="zone" style="--accent:#b9a0ff" data-zone="中证500"><header class="zone-h"><h3>中证500</h3><span>3只</span></header><p class="zone-shares"><b>204.80</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 37.82 L14.71 37.89 L27.92 37.33 L41.12 38.91 L54.33 38.55 L67.54 34.39 L80.75 31.07 L93.96 24.81 L107.17 25.02 L120.38 24.81 L133.58 25.29 L146.79 25.74 L160.00 25.13 L173.21 27.36 L186.42 28.90 L199.62 28.43 L212.83 27.67 L226.04 28.02 L239.25 23.60 L252.46 18.56 L265.67 17.06 L278.88 17.34 L292.08 13.14 L305.29 12.99 L318.50 7.09 L318.50 46.00 L1.50 46.00 Z" fill="#b9a0ff" opacity="0.18"></path><path d="M1.50 37.82 L14.71 37.89 L27.92 37.33 L41.12 38.91 L54.33 38.55 L67.54 34.39 L80.75 31.07 L93.96 24.81 L107.17 25.02 L120.38 24.81 L133.58 25.29 L146.79 25.74 L160.00 25.13 L173.21 27.36 L186.42 28.90 L199.62 28.43 L212.83 27.67 L226.04 28.02 L239.25 23.60 L252.46 18.56 L265.67 17.06 L278.88 17.34 L292.08 13.14 L305.29 12.99 L318.50 7.09" fill="none" stroke="#b9a0ff" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="7.09" r="2.6" fill="#b9a0ff"></circle></svg><p class="spark-caps"><span>10-26 119.72</span><span>11-27 204.80</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="up">+16.32  +8.66%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+31.76</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+87.08</dd></div><div class="zm"><dt>较年初</dt><dd class="down">-85.59</dd></div><div class="zm"><dt>为年初</dt><dd class="level">70.53%</dd></div><div class="zm"><dt>规模</dt><dd class="level">1113.41 亿元</dd></div></dl></article><article class="zone" style="--accent:#5fd0c8" data-zone="中证1000"><header class="zone-h"><h3>中证1000</h3><span>3只</span></header><p class="zone-shares"><b>405.21</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 38.91 L14.71 38.25 L27.92 37.27 L41.12 38.36 L54.33 38.08 L67.54 33.45 L80.75 29.90 L93.96 23.87 L107.17 24.77 L120.38 24.50 L133.58 24.77 L146.79 24.95 L160.00 23.94 L173.21 26.27 L186.42 29.22 L199.62 29.83 L212.83 29.60 L226.04 29.41 L239.25 26.85 L252.46 22.55 L265.67 20.05 L278.88 20.43 L292.08 19.73 L305.29 17.39 L318.50 7.09 L318.50 46.00 L1.50 46.00 Z" fill="#5fd0c8" opacity="0.18"></path><path d="M1.50 38.91 L14.71 38.25 L27.92 37.27 L41.12 38.36 L54.33 38.08 L67.54 33.45 L80.75 29.90 L93.96 23.87 L107.17 24.77 L120.38 24.50 L133.58 24.77 L146.79 24.95 L160.00 23.94 L173.21 26.27 L186.42 29.22 L199.62 29.83 L212.83 29.60 L226.04 29.41 L239.25 26.85 L252.46 22.55 L265.67 20.05 L278.88 20.43 L292.08 19.73 L305.29 17.39 L318.50 7.09" fill="none" stroke="#5fd0c8" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="7.09" r="2.6" fill="#5fd0c8"></circle></svg><p class="spark-caps"><span>10-26 168.42</span><span>11-27 405.21</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="up">+76.67  +23.34%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+115.05</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+230.65</dd></div><div class="zm"><dt>较年初</dt><dd class="down">-128.83</dd></div><div class="zm"><dt>为年初</dt><dd class="level">75.88%</dd></div><div class="zm"><dt>规模</dt><dd class="level">991.09 亿元</dd></div></dl></article><article class="zone" style="--accent:#f0a36a" data-zone="创业板"><header class="zone-h"><h3>创业板</h3><span>2只</span></header><p class="zone-shares"><b>732.32</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 38.91 L14.71 38.15 L27.92 38.42 L41.12 36.37 L54.33 34.26 L67.54 32.86 L80.75 28.67 L93.96 26.24 L107.17 25.91 L120.38 25.46 L133.58 24.92 L146.79 25.39 L160.00 26.60 L173.21 26.32 L186.42 25.89 L199.62 24.63 L212.83 20.10 L226.04 17.81 L239.25 16.76 L252.46 13.28 L265.67 12.51 L278.88 12.83 L292.08 10.74 L305.29 8.11 L318.50 7.09 L318.50 46.00 L1.50 46.00 Z" fill="#f0a36a" opacity="0.18"></path><path d="M1.50 38.91 L14.71 38.15 L27.92 38.42 L41.12 36.37 L54.33 34.26 L67.54 32.86 L80.75 28.67 L93.96 26.24 L107.17 25.91 L120.38 25.46 L133.58 24.92 L146.79 25.39 L160.00 26.60 L173.21 26.32 L186.42 25.89 L199.62 24.63 L212.83 20.10 L226.04 17.81 L239.25 16.76 L252.46 13.28 L265.67 12.51 L278.88 12.83 L292.08 10.74 L305.29 8.11 L318.50 7.09" fill="none" stroke="#f0a36a" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="7.09" r="2.6" fill="#f0a36a"></circle></svg><p class="spark-caps"><span>10-26 433.77</span><span>11-27 732.32</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="up">+9.56  +1.32%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+58.07</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+254.94</dd></div><div class="zm"><dt>较年初</dt><dd class="up">+346.01</dd></div><div class="zm"><dt>为年初</dt><dd class="level">189.57%</dd></div><div class="zm"><dt>规模</dt><dd class="level">1652.35 亿元</dd></div></dl></article><article class="zone" style="--accent:#f08bb8" data-zone="科创50"><header class="zone-h"><h3>科创50</h3><span>2只</span></header><p class="zone-shares"><b>1531.48</b><span>亿份</span></p><svg class="spark" viewBox="0 0 320 46" preserveAspectRatio="none" aria-hidden="true"><path d="M1.50 38.89 L14.71 38.21 L27.92 38.91 L41.12 36.45 L54.33 34.37 L67.54 29.77 L80.75 22.30 L93.96 20.43 L107.17 18.50 L120.38 18.80 L133.58 18.78 L146.79 18.40 L160.00 18.41 L173.21 21.17 L186.42 21.81 L199.62 19.91 L212.83 19.85 L226.04 20.37 L239.25 14.87 L252.46 11.85 L265.67 10.39 L278.88 11.12 L292.08 7.33 L305.29 7.09 L318.50 9.42 L318.50 46.00 L1.50 46.00 Z" fill="#f08bb8" opacity="0.18"></path><path d="M1.50 38.89 L14.71 38.21 L27.92 38.91 L41.12 36.45 L54.33 34.37 L67.54 29.77 L80.75 22.30 L93.96 20.43 L107.17 18.50 L120.38 18.80 L133.58 18.78 L146.79 18.40 L160.00 18.41 L173.21 21.17 L186.42 21.81 L199.62 19.91 L212.83 19.85 L226.04 20.37 L239.25 14.87 L252.46 11.85 L265.67 10.39 L278.88 11.12 L292.08 7.33 L305.29 7.09 L318.50 9.42" fill="none" stroke="#f08bb8" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="318.50" cy="9.42" r="2.6" fill="#f08bb8"></circle></svg><p class="spark-caps"><span>10-26 1160.11</span><span>11-27 1531.48</span></p><dl class="zone-metrics"><div class="zm"><dt>当日</dt><dd class="down">-29.40  -1.88%</dd></div><div class="zm"><dt>近5日</dt><dd class="up">+30.54</dd></div><div class="zm"><dt>近20日</dt><dd class="up">+314.40</dd></div><div class="zm"><dt>较年初</dt><dd class="up">+483.60</dd></div><div class="zm"><dt>为年初</dt><dd class="level">146.15%</dd></div><div class="zm"><dt>规模</dt><dd class="level">2156.76 亿元</dd></div></dl></article></div>
+    </section>
+
+    <section class="panel" aria-labelledby="table-title">
+      <div class="table-h">
+        <div>
+          <h2 id="table-title">14 只明细</h2>
+          <p class="lead">份额单位亿份，规模单位亿元。红为增加，绿为减少。沪 / 深标记交易所。</p>
+        </div>
+        <div class="seg" role="group" aria-label="按专区筛选" id="filters">
+          <button type="button" class="on" data-zone="all" aria-pressed="true">全部</button>
+          <button type="button" data-zone="上证50">上证50</button>
+          <button type="button" data-zone="沪深300">沪深300</button>
+          <button type="button" data-zone="中证500">中证500</button>
+          <button type="button" data-zone="中证1000">中证1000</button>
+          <button type="button" data-zone="创业板">创业板</button>
+          <button type="button" data-zone="科创50">科创50</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="detail">
+          <thead>
+            <tr>
+              <th scope="col">专区</th>
+              <th scope="col">名称</th>
+              <th scope="col">代码</th>
+              <th scope="col">最新份额</th>
+              <th scope="col">当日变动</th>
+              <th scope="col">当日%</th>
+              <th scope="col">近5日</th>
+              <th scope="col">近20日</th>
+              <th scope="col">较年初</th>
+              <th scope="col">为年初份额%</th>
+              <th scope="col">规模</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-zone="上证50"><th scope="row" class="zone-name">上证50</th><td class="name">上证50ETF华夏<span class="abbr">50ETF</span></td><td class="code">510050<i class="ex" title="上交所">沪</i></td><td class="num">255.95</td><td class="num up">+1.47</td><td class="num up">+0.58%</td><td class="num up">+14.61</td><td class="num up">+132.73</td><td class="num down">-309.94</td><td class="num level">45.23%</td><td class="num">756.66</td></tr><tr class="sub" data-zone="上证50"><th scope="row" class="zone-name">上证50</th><td>小计</td><td>1只</td><td class="num">255.95</td><td class="num up">+1.47</td><td class="num up">+0.58%</td><td class="num up">+14.61</td><td class="num up">+132.73</td><td class="num down">-309.94</td><td class="num level">45.23%</td><td class="num">756.66</td></tr><tr data-zone="沪深300"><th scope="row" class="zone-name">沪深300</th><td class="name">沪深300ETF华泰<span class="abbr">300ETF</span></td><td class="code">510300<i class="ex" title="上交所">沪</i></td><td class="num">576.37</td><td class="num up">+15.35</td><td class="num up">+2.74%</td><td class="num up">+24.53</td><td class="num up">+187.70</td><td class="num down">-314.21</td><td class="num level">64.72%</td><td class="num">2386.01</td></tr><tr data-zone="沪深300"><th scope="row" class="zone-name">沪深300</th><td class="name">沪深300ETF易方达<span class="abbr">HS300ETF</span></td><td class="code">510310<i class="ex" title="上交所">沪</i></td><td class="num">315.99</td><td class="num up">+2.75</td><td class="num up">+0.88%</td><td class="num up">+31.37</td><td class="num up">+89.41</td><td class="num down">-343.71</td><td class="num level">47.90%</td><td class="num">1271.60</td></tr><tr data-zone="沪深300"><th scope="row" class="zone-name">沪深300</th><td class="name">沪深300ETF华夏<span class="abbr">华夏300</span></td><td class="code">510330<i class="ex" title="上交所">沪</i></td><td class="num">236.69</td><td class="num up">+1.94</td><td class="num up">+0.82%</td><td class="num up">+37.17</td><td class="num up">+100.29</td><td class="num down">-237.90</td><td class="num level">49.87%</td><td class="num">1022.16</td></tr><tr class="sub" data-zone="沪深300"><th scope="row" class="zone-name">沪深300</th><td>小计</td><td>3只</td><td class="num">1129.05</td><td class="num up">+20.03</td><td class="num up">+1.81%</td><td class="num up">+93.07</td><td class="num up">+377.40</td><td class="num down">-895.82</td><td class="num level">55.76%</td><td class="num">4679.77</td></tr><tr data-zone="中证500"><th scope="row" class="zone-name">中证500</th><td class="name">中证500ETF嘉实</td><td class="code">159922<i class="ex" title="深交所">深</i></td><td class="num">33.83</td><td class="num up">+2.46</td><td class="num up">+7.84%</td><td class="num up">+1.73</td><td class="num up">+4.01</td><td class="num down">-18.67</td><td class="num level">64.44%</td><td class="num">87.14</td></tr><tr data-zone="中证500"><th scope="row" class="zone-name">中证500</th><td class="name">中证500ETF南方<span class="abbr">500ETF</span></td><td class="code">510500<i class="ex" title="上交所">沪</i></td><td class="num">149.35</td><td class="num up">+12.49</td><td class="num up">+9.13%</td><td class="num up">+28.05</td><td class="num up">+80.50</td><td class="num down">-44.96</td><td class="num level">76.86%</td><td class="num">948.58</td></tr><tr data-zone="中证500"><th scope="row" class="zone-name">中证500</th><td class="name">中证500ETF华夏<span class="abbr">中证500</span></td><td class="code">512500<i class="ex" title="上交所">沪</i></td><td class="num">21.62</td><td class="num up">+1.37</td><td class="num up">+6.75%</td><td class="num up">+1.98</td><td class="num up">+2.57</td><td class="num down">-21.96</td><td class="num level">49.61%</td><td class="num">77.69</td></tr><tr class="sub" data-zone="中证500"><th scope="row" class="zone-name">中证500</th><td>小计</td><td>3只</td><td class="num">204.80</td><td class="num up">+16.32</td><td class="num up">+8.66%</td><td class="num up">+31.76</td><td class="num up">+87.08</td><td class="num down">-85.59</td><td class="num level">70.53%</td><td class="num">1113.41</td></tr><tr data-zone="中证1000"><th scope="row" class="zone-name">中证1000</th><td class="name">中证1000ETF华夏</td><td class="code">159845<i class="ex" title="深交所">深</i></td><td class="num">40.59</td><td class="num up">+17.25</td><td class="num up">+73.89%</td><td class="num up">+16.71</td><td class="num up">+10.47</td><td class="num down">-120.23</td><td class="num level">25.24%</td><td class="num">101.42</td></tr><tr data-zone="中证1000"><th scope="row" class="zone-name">中证1000</th><td class="name">中证1000ETF南方<span class="abbr">1000ETF</span></td><td class="code">512100<i class="ex" title="上交所">沪</i></td><td class="num">332.77</td><td class="num up">+51.60</td><td class="num up">+18.35%</td><td class="num up">+92.76</td><td class="num up">+218.42</td><td class="num up">+74.10</td><td class="num level">128.65%</td><td class="num">810.17</td></tr><tr data-zone="中证1000"><th scope="row" class="zone-name">中证1000</th><td class="name">中证1000ETF广发<span class="abbr">1000基金</span></td><td class="code">560010<i class="ex" title="上交所">沪</i></td><td class="num">31.85</td><td class="num up">+7.82</td><td class="num up">+32.55%</td><td class="num up">+5.58</td><td class="num up">+1.76</td><td class="num down">-82.70</td><td class="num level">27.80%</td><td class="num">79.50</td></tr><tr class="sub" data-zone="中证1000"><th scope="row" class="zone-name">中证1000</th><td>小计</td><td>3只</td><td class="num">405.21</td><td class="num up">+76.67</td><td class="num up">+23.34%</td><td class="num up">+115.05</td><td class="num up">+230.65</td><td class="num down">-128.83</td><td class="num level">75.88%</td><td class="num">991.09</td></tr><tr data-zone="创业板"><th scope="row" class="zone-name">创业板</th><td class="name">创业板ETF易方达</td><td class="code">159915<i class="ex" title="深交所">深</i></td><td class="num">577.47</td><td class="num up">+7.60</td><td class="num up">+1.33%</td><td class="num up">+45.73</td><td class="num up">+197.46</td><td class="num up">+262.49</td><td class="num level">183.33%</td><td class="num">1420.99</td></tr><tr data-zone="创业板"><th scope="row" class="zone-name">创业板</th><td class="name">创业板ETF广发</td><td class="code">159952<i class="ex" title="深交所">深</i></td><td class="num">154.85</td><td class="num up">+1.96</td><td class="num up">+1.28%</td><td class="num up">+12.34</td><td class="num up">+57.48</td><td class="num up">+83.52</td><td class="num level">217.10%</td><td class="num">231.36</td></tr><tr class="sub" data-zone="创业板"><th scope="row" class="zone-name">创业板</th><td>小计</td><td>2只</td><td class="num">732.32</td><td class="num up">+9.56</td><td class="num up">+1.32%</td><td class="num up">+58.07</td><td class="num up">+254.94</td><td class="num up">+346.01</td><td class="num level">189.57%</td><td class="num">1652.35</td></tr><tr data-zone="科创50"><th scope="row" class="zone-name">科创50</th><td class="name">科创50ETF华夏<span class="abbr">科创50</span></td><td class="code">588000<i class="ex" title="上交所">沪</i></td><td class="num">1030.71</td><td class="num down">-24.45</td><td class="num down">-2.32%</td><td class="num down">-5.58</td><td class="num up">+130.02</td><td class="num up">+499.05</td><td class="num level">193.87%</td><td class="num">1466.59</td></tr><tr data-zone="科创50"><th scope="row" class="zone-name">科创50</th><td class="name">科创50ETF易方达<span class="abbr">科创板50</span></td><td class="code">588080<i class="ex" title="上交所">沪</i></td><td class="num">500.78</td><td class="num down">-4.95</td><td class="num down">-0.98%</td><td class="num up">+36.12</td><td class="num up">+184.38</td><td class="num down">-15.45</td><td class="num level">97.01%</td><td class="num">690.17</td></tr><tr class="sub" data-zone="科创50"><th scope="row" class="zone-name">科创50</th><td>小计</td><td>2只</td><td class="num">1531.48</td><td class="num down">-29.40</td><td class="num down">-1.88%</td><td class="num up">+30.54</td><td class="num up">+314.40</td><td class="num up">+483.60</td><td class="num level">146.15%</td><td class="num">2156.76</td></tr><tr class="grand" id="grand-total" data-zone="all"><th scope="row">全部</th><td>合计</td><td>14只</td><td class="num" data-k="shares">4258.83</td><td class="num up" data-k="d1">+94.64</td><td class="num up" data-k="p1">+2.27%</td><td class="num up" data-k="d5">+343.10</td><td class="num up" data-k="d20">+1397.20</td><td class="num down" data-k="ytd">-590.57</td><td class="num level" data-k="level">87.82%</td><td class="num" data-k="aum">11350.04</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note swipe-hint">左右滑动表格可看当日、近 5 日、近 20 日、较年初、为年初份额和规模。</p>
+      <p class="note">小计和合计先把原始份额加总，再四舍五入到两位。各行先舍入再相加，可能与小计差 0.01。为年初份额%不是变动率。</p>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <section class="block">
+    <h2>口径</h2>
+    <ul>
+      <li>当日变动 = 2026-11-27 份额 − 2026-11-26 份额。当日% = 当日变动 / 上一交易日份额 × 100。</li>
+      <li>近 5 日自 2026-11-20，近 20 日自 2026-10-30，都是最新份额减去起点那天的份额。</li>
+      <li>较年初 = 最新 − 2026-01-05。年初是 2026 年第一个有交易所份额数据的交易日。</li>
+      <li>为年初份额% = 最新 / 年初 × 100，是水平，不是涨跌幅。</li>
+      <li>小计、合计是成分相加，不是平均。规模 = 最新份额 × 当日单位净值。</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>来源</h2>
+    <ul>
+      <li>份额：<a href="https://www.sse.com.cn/market/funddata/volumn/etfvolumn/">上交所 ETF 份额</a>、<a href="https://www.szse.cn/market/fund/volume/etf/index.html">深交所 ETF 规模</a>。</li>
+      <li>单位净值：天天基金 / 东方财富历史净值。</li>
+      <li>收盘价：东方财富日 K。159915 本轮改用腾讯财经未复权日 K，并与东方财富行情收盘价 2.471 核对。规模不用收盘价。</li>
+      <li>东方财富行情里的「最新份额」对应上一交易日，本页不采用。</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>声明</h2>
+    <p class="disclaimer">份额增减是公开的申购赎回/份额变动。市场常用它作为汇金或国家队动向的参考，但无法确认某一笔增加一定来自汇金。</p>
+    <p>本页不构成任何投资建议。</p>
+  </section>
+</footer>
+<script id="chart-data" type="application/json">{"dates":["2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"total":{"name":"合计","color":"#f4ead6","values":[2711.63403536,2747.04003536,2746.22303536,2794.9390353599993,2861.62803536,3013.96103536,3284.37103536,3422.34003536,3443.75903536,3452.5920353599995,3458.14503536,3453.77603536,3445.4590353599992,3382.21903536,3346.91303536,3405.22203536,3476.3440353599995,3517.4020353599994,3674.78603536,3915.73003536,3975.10403536,3951.7290353600006,4111.19403536,4164.18903536,4258.826035360001],"labels":["2711.63","2747.04","2746.22","2794.94","2861.63","3013.96","3284.37","3422.34","3443.76","3452.59","3458.15","3453.78","3445.46","3382.22","3346.91","3405.22","3476.34","3517.40","3674.79","3915.73","3975.10","3951.73","4111.19","4164.19","4258.83"],"dod":[null,"+35.41","-0.82","+48.72","+66.69","+152.33","+270.41","+137.97","+21.42","+8.83","+5.55","-4.37","-8.32","-63.24","-35.31","+58.31","+71.12","+41.06","+157.38","+240.94","+59.37","-23.37","+159.46","+53.00","+94.64"]},"zones":[{"name":"上证50","color":"#7eb6ff","values":[126.573668,127.914668,125.565668,123.198668,123.216668,128.661668,164.607668,163.338668,161.907668,163.266668,166.425668,168.171668,167.109668,163.968668,161.988668,165.264668,164.580668,164.796668,166.605668,241.341668,243.789668,241.431668,254.175668,254.481668,255.948668],"labels":["126.57","127.91","125.57","123.20","123.22","128.66","164.61","163.34","161.91","163.27","166.43","168.17","167.11","163.97","161.99","165.26","164.58","164.80","166.61","241.34","243.79","241.43","254.18","254.48","255.95"],"dod":[null,"+1.34","-2.35","-2.37","+0.02","+5.45","+35.95","-1.27","-1.43","+1.36","+3.16","+1.75","-1.06","-3.14","-1.98","+3.28","-0.68","+0.22","+1.81","+74.74","+2.45","-2.36","+12.74","+0.31","+1.47"]},{"name":"沪深300","color":"#e6c98a","values":[703.0308150000001,716.7198149999999,720.7338149999999,734.017815,751.657815,781.438815,846.7248149999999,877.4598149999999,880.168815,884.7048149999999,885.0558149999999,881.158815,876.172815,871.843815,868.747815,891.175815,915.8988149999999,941.2968149999999,986.4498149999998,1035.985815,1044.580815,1039.315815,1101.829815,1109.0298149999999,1129.054815],"labels":["703.03","716.72","720.73","734.02","751.66","781.44","846.72","877.46","880.17","884.70","885.06","881.16","876.17","871.84","868.75","891.18","915.90","941.30","986.45","1035.99","1044.58","1039.32","1101.83","1109.03","1129.05"],"dod":[null,"+13.69","+4.01","+13.28","+17.64","+29.78","+65.29","+30.74","+2.71","+4.54","+0.35","-3.90","-4.99","-4.33","-3.10","+22.43","+24.72","+25.40","+45.15","+49.54","+8.60","-5.27","+62.51","+7.20","+20.03"]},{"name":"中证500","color":"#b9a0ff","values":[119.72454164999999,119.54054165,121.08454164999999,116.71654165,117.72254165000001,129.22654165,138.42054165000002,155.75854164999998,155.17654165000002,155.74654164999998,154.41454165,153.18254165,154.85254165,148.68854165,144.43054165,145.72654165,147.83854165000002,146.86854165,159.09454165000002,173.04654165000002,177.20854165,176.44254165,188.06454165000002,188.48454165000004,204.80454165],"labels":["119.72","119.54","121.08","116.72","117.72","129.23","138.42","155.76","155.18","155.75","154.41","153.18","154.85","148.69","144.43","145.73","147.84","146.87","159.09","173.05","177.21","176.44","188.06","188.48","204.80"],"dod":[null,"-0.18","+1.54","-4.37","+1.01","+11.50","+9.19","+17.34","-0.58","+0.57","-1.33","-1.23","+1.67","-6.16","-4.26","+1.30","+2.11","-0.97","+12.23","+13.95","+4.16","-0.77","+11.62","+0.42","+16.32"]},{"name":"中证1000","color":"#5fd0c8","values":[168.42264906,173.34264906,180.62264906000001,172.52264906,174.56264905999998,209.02264906,235.48264906,280.33264906,273.66264906,275.64264906,273.65264906000004,272.29264906,279.80264906,262.46264906,240.49264906,235.96264906,237.69264905999998,239.14264906,258.15264906,290.1626490599999,308.75264905999995,305.96264905999993,311.17264905999997,328.54264906,405.21264906],"labels":["168.42","173.34","180.62","172.52","174.56","209.02","235.48","280.33","273.66","275.64","273.65","272.29","279.80","262.46","240.49","235.96","237.69","239.14","258.15","290.16","308.75","305.96","311.17","328.54","405.21"],"dod":[null,"+4.92","+7.28","-8.10","+2.04","+34.46","+26.46","+44.85","-6.67","+1.98","-1.99","-1.36","+7.51","-17.34","-21.97","-4.53","+1.73","+1.45","+19.01","+32.01","+18.59","-2.79","+5.21","+17.37","+76.67"]},{"name":"创业板","color":"#f0a36a","values":[433.76939864999997,440.85939865,438.31339865,457.56039864999997,477.38539864999996,490.56839865,529.86239865,552.68739865,555.7803986499999,559.91839865,565.07339865,560.64739865,549.22839865,551.8523986499999,555.92039865,567.75939865,610.25039865,631.72439865,641.58039865,674.25039865,681.43939865,678.48339865,698.06839865,722.7673986499999,732.32239865],"labels":["433.77","440.86","438.31","457.56","477.39","490.57","529.86","552.69","555.78","559.92","565.07","560.65","549.23","551.85","555.92","567.76","610.25","631.72","641.58","674.25","681.44","678.48","698.07","722.77","732.32"],"dod":[null,"+7.09","-2.55","+19.25","+19.82","+13.18","+39.29","+22.83","+3.09","+4.14","+5.16","-4.43","-11.42","+2.62","+4.07","+11.84","+42.49","+21.47","+9.86","+32.67","+7.19","-2.96","+19.59","+24.70","+9.56"]},{"name":"科创50","color":"#f08bb8","values":[1160.112963,1168.662963,1159.902963,1190.922963,1217.082963,1275.0429629999999,1369.272963,1392.762963,1417.0629629999999,1413.3129629999999,1413.522963,1418.3229629999998,1418.2929629999999,1383.402963,1375.332963,1399.332963,1400.0829629999998,1393.572963,1462.902963,1500.942963,1519.3329629999998,1510.092963,1557.8829629999998,1560.882963,1531.482963],"labels":["1160.11","1168.66","1159.90","1190.92","1217.08","1275.04","1369.27","1392.76","1417.06","1413.31","1413.52","1418.32","1418.29","1383.40","1375.33","1399.33","1400.08","1393.57","1462.90","1500.94","1519.33","1510.09","1557.88","1560.88","1531.48"],"dod":[null,"+8.55","-8.76","+31.02","+26.16","+57.96","+94.23","+23.49","+24.30","-3.75","+0.21","+4.80","-0.03","-34.89","-8.07","+24.00","+0.75","-6.51","+69.33","+38.04","+18.39","-9.24","+47.79","+3.00","-29.40"]}]}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById("chart-data").textContent);
+  var canvas = document.getElementById("chart");
+  var box = document.getElementById("chart-box");
+  var legend = document.getElementById("legend");
+  var scrub = document.getElementById("scrub");
+  var note = document.getElementById("chart-note");
+  var mode = "total";
+  var active = DATA.dates.length - 1;
+    var geom = null;
+  var series = [];
+  var legendKey = "";
+
+  function toneOf(label) {
+    if (!label || label === "0.00") return "flat";
+    return label.charAt(0) === "-" ? "down" : "up";
+  }
+
+  function seriesFor(next) {
+    var list = [];
+    if (next === "total" || next === "all") list.push(DATA.total);
+    if (next === "zones" || next === "all") list = list.concat(DATA.zones);
+    return list;
+  }
+
+  function niceStep(span, count) {
+    var step0 = span / count;
+    var mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    var err = step0 / mag;
+    if (err >= 7.5) return 10 * mag;
+    if (err >= 3.5) return 5 * mag;
+    if (err >= 1.5) return 2 * mag;
+    return mag;
+  }
+
+  function draw() {
+    series = seriesFor(mode);
+    var key = series.map(function (s) { return s.name; }).join("|");
+    if (key !== legendKey) {
+      legendKey = key;
+      paintLegend();
+    }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = Math.max(320, box.clientWidth || 800);
+    var cssH = cssW < 640 ? 250 : 340;
+    canvas.style.width = cssW + "px";
+    canvas.style.height = cssH + "px";
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var L = 58, R = 16, T = 12, B = 28;
+    var iw = cssW - L - R;
+    var ih = cssH - T - B;
+    var vmin = Infinity, vmax = -Infinity;
+    series.forEach(function (s) {
+      s.values.forEach(function (v) {
+        if (v < vmin) vmin = v;
+        if (v > vmax) vmax = v;
+      });
+    });
+    if (mode === "all") vmin = 0;
+    var pad = (vmax - vmin) * (mode === "total" ? 0.14 : 0.08) || 1;
+    var ymin = mode === "all" ? 0 : vmin - pad;
+    var ymax = vmax + pad;
+    if (ymin < 0) ymin = 0;
+    var n = DATA.dates.length;
+
+    function X(i) { return L + (n === 1 ? iw / 2 : i * iw / (n - 1)); }
+    function Y(v) { return T + (ymax - v) / (ymax - ymin) * ih; }
+
+    var step = niceStep(ymax - ymin, 4);
+    var tick = Math.ceil((ymin - 1e-6) / step) * step;
+    var ticks = [];
+    for (var guard = 0; guard < 12 && tick <= ymax + step * 0.01; guard += 1) {
+      if (tick >= ymin - step * 0.02) ticks.push(tick);
+      tick += step;
+    }
+
+    ctx.font = "12px Segoe UI, PingFang SC, Microsoft YaHei, WenQuanYi Micro Hei, sans-serif";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.lineWidth = 1;
+    ticks.forEach(function (t) {
+      var y = Y(t);
+      ctx.strokeStyle = "rgba(244,239,230,0.08)";
+      ctx.beginPath();
+      ctx.moveTo(L, y);
+      ctx.lineTo(cssW - R, y);
+      ctx.stroke();
+      ctx.fillStyle = "#8ea0b5";
+      var label = Math.abs(t) >= 100 ? String(Math.round(t)) : t.toFixed(1);
+      ctx.fillText(label, L - 8, y);
+    });
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#8ea0b5";
+    [0, 6, 12, 18, 24].forEach(function (i) {
+      if (i < n) ctx.fillText(DATA.dates[i].slice(5), X(i), T + ih + 8);
+    });
+
+    function strokeSeries(s, width) {
+      ctx.beginPath();
+      s.values.forEach(function (v, i) {
+        var x = X(i), y = Y(v);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = width;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.stroke();
+    }
+
+    if (mode === "total") {
+      var g = ctx.createLinearGradient(0, T, 0, T + ih);
+      g.addColorStop(0, "rgba(230,201,138,0.30)");
+      g.addColorStop(1, "rgba(230,201,138,0)");
+      ctx.beginPath();
+      DATA.total.values.forEach(function (v, i) {
+        var x = X(i), y = Y(v);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.lineTo(X(n - 1), T + ih);
+      ctx.lineTo(X(0), T + ih);
+      ctx.closePath();
+      ctx.fillStyle = g;
+      ctx.fill();
+      strokeSeries(DATA.total, 2.4);
+    } else {
+      series.forEach(function (s) { strokeSeries(s, s.name === "合计" ? 2.4 : 1.8); });
+    }
+
+    var xA = X(active);
+    ctx.strokeStyle = "rgba(244,239,230,0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(xA, T);
+    ctx.lineTo(xA, T + ih);
+    ctx.stroke();
+    series.forEach(function (s) {
+      ctx.beginPath();
+      ctx.fillStyle = s.color;
+      ctx.arc(X(active), Y(s.values[active]), s.name === "合计" ? 4 : 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    geom = { X: X, Y: Y, L: L, R: R, T: T, n: n, cssW: cssW };
+    paintReadout();
+  }
+
+  function paintLegend() {
+    legend.innerHTML = series.map(function (s) {
+      return '<li><i style="background:' + s.color + '"></i><span>' + s.name + '</span><b data-leg="' + s.name + '"></b></li>';
+    }).join("");
+    updateLegend();
+  }
+
+  function updateLegend() {
+    legend.querySelectorAll("[data-leg]").forEach(function (el) {
+      var name = el.getAttribute("data-leg");
+      var s = name === "合计" ? DATA.total : DATA.zones.filter(function (z) { return z.name === name; })[0];
+      el.textContent = s.labels[active];
+    });
+  }
+
+  function paintReadout() {
+    var date = DATA.dates[active];
+    document.getElementById("ro-date").textContent = date;
+    var level = document.getElementById("ro-level");
+    var unit = document.getElementById("ro-unit");
+    var dod = document.getElementById("ro-dod");
+      if (mode === "zones") {
+      level.textContent = "见图例";
+      unit.textContent = "亿份";
+      dod.textContent = date;
+      dod.className = "dod";
+    } else {
+      level.textContent = DATA.total.labels[active];
+      unit.textContent = "亿份";
+      if (active === 0) {
+        dod.textContent = "窗口起点";
+        dod.className = "dod";
+      } else {
+        var change = DATA.total.dod[active];
+        dod.textContent = "较前一日 " + change;
+        dod.className = "dod " + toneOf(change);
+      }
+    }
+    scrub.value = String(active);
+    scrub.setAttribute("aria-valuetext", date);
+    updateLegend();
+  }
+
+  function setActive(i) {
+    active = Math.max(0, Math.min(DATA.dates.length - 1, i));
+    draw();
+  }
+
+  function indexFromEvent(ev) {
+    var rect = canvas.getBoundingClientRect();
+    var x = (ev.clientX - rect.left) / rect.width * geom.cssW;
+    var best = 0;
+    var bestD = 1e9;
+    for (var i = 0; i < geom.n; i += 1) {
+      var d = Math.abs(geom.X(i) - x);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  box.addEventListener("pointermove", function (ev) {
+    if (!geom) return;
+    var i = indexFromEvent(ev);
+    if (i !== active) setActive(i);
+  });
+  box.addEventListener("pointerleave", function () {
+    setActive(DATA.dates.length - 1);
+  });
+  box.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowLeft") { setActive(active - 1); ev.preventDefault(); }
+    if (ev.key === "ArrowRight") { setActive(active + 1); ev.preventDefault(); }
+  });
+  scrub.addEventListener("input", function () { setActive(Number(scrub.value)); });
+
+  document.querySelectorAll("[data-mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-mode");
+      document.querySelectorAll("[data-mode]").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (mode === "all") {
+        note.textContent = "合计与六个专区画在同一纵轴，单位亿份，纵轴从 0 起。专区线都在合计线下方。";
+      } else if (mode === "zones") {
+        note.textContent = "六条线分别是各专区成分份额之和，单位亿份。纵轴按专区的区间缩放。";
+      } else {
+        note.textContent = "纵轴单位是亿份。合计视图按这 25 天的区间放大；叠加分专区时纵轴从 0 起，用来比较绝对规模。";
+      }
+      draw();
+    });
+  });
+
+  document.getElementById("filters").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button");
+    if (!btn) return;
+    var zone = btn.getAttribute("data-zone");
+    document.querySelectorAll("#filters button").forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("#detail tbody tr").forEach(function (tr) {
+      var z = tr.getAttribute("data-zone");
+      tr.hidden = zone !== "all" && z !== zone;
+    });
+  });
+
+  draw();
+  window.addEventListener("resize", draw);
+})();
+</script>
+</body>
+</html>

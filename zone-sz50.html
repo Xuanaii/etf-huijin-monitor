@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="上证50专区宽基ETF份额与上证50对照走势。最新交易日2026-11-27。">
+<meta name="theme-color" content="#0b1118">
+<title>上证50专区 · 汇金ETF份额监控盘</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131b26'/%3E%3Cpath d='M7 22h4v-7H7zm7 0h4V9h-4zm7 0h4v-9h-4z' fill='%23e6c98a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="zone" data-zone="sz50">
+<nav class="nav" aria-label="页面导航"><div class="nav-inner">
+<a class="home-link" href="index.html">首页</a>
+<a class="on" href="zone-sz50.html" aria-current="page">上证50</a>
+<a href="zone-hs300.html">沪深300</a>
+<a href="zone-zz500.html">中证500</a>
+<a href="zone-zz1000.html">中证1000</a>
+<a href="zone-cyb.html">创业板</a>
+<a href="zone-kc50.html">科创50</a>
+</div></nav>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">汇</div>
+      <div>
+        <h1>上证50专区</h1>
+        <p>1 只成分 · 份额对 上证50 · 不是持仓确认</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>最新交易日</span>
+      <strong>2026-11-27</strong>
+      <span>上一交易日 2026-11-26</span>
+      <span>抓取 2026-11-28 14:53:44 · Asia/Shanghai</span>
+      <span>净值 / 收盘价补齐 15:11:08</span>
+      <span>长周期份额与指数回填 2026-11-28 23:23:56 · Asia/Shanghai</span>
+    </div>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="zone-kpi">
+      <div class="panel-h">
+        <div>
+          <h2 id="zone-kpi">上证50专区概览</h2>
+          <p class="lead">指数为 上证50 在 2026-11-27 的收盘价及相对上一交易日涨跌。份额口径与首页相同。</p>
+        </div>
+      </div>
+      <div class="idx-quote" style="margin-top:0">
+        <span class="iname">上证50</span>
+        <span class="px">2834.68</span>
+        <span class="chg up">+2.94%</span>
+      </div>
+      <dl class="idx-metrics" style="max-width:640px;margin-top:10px">
+        <div><dt>合计份额</dt><dd>255.95 亿份</dd></div>
+        <div><dt>当日变动</dt><dd class="up">+1.47 +0.58%</dd></div>
+        <div><dt>为年初份额</dt><dd>45.23%</dd></div>
+        <div><dt>规模</dt><dd>756.66 亿元</dd></div>
+        <div><dt>近5日</dt><dd class="up">+14.61</dd></div>
+        <div><dt>近20日</dt><dd class="up">+132.73</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="zone-chart-title">
+      <div class="panel-h">
+        <div>
+          <h2 id="zone-chart-title">份额与指数走势</h2>
+          <p class="lead">可勾选本专区成分 ETF，并可叠加 上证50（右轴，点位）。左轴是份额（亿份），底部柱是已勾选成分的每日份额变化，红增绿减。曲线从该专区最早可取数的成分日期起。</p>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="grp"><span class="lbl">成分 ETF</span><span id="etf-checks"><label class="on"><input type="checkbox" value="510050" checked> 上证50ETF华夏（510050）</label></span></div>
+        <div class="grp"><span class="lbl">对应指数</span>
+          <label class="on" id="idx-label"><input type="checkbox" id="idx-check" checked> 上证50</label>
+        </div>
+      </div>
+      <div class="readout" id="zone-readout"></div>
+      <div class="chart-box" id="zone-chart"><canvas aria-label="上证50专区份额与指数双轴图"></canvas></div>
+      <ul class="legend" id="zone-legend"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="zone-table-title">
+      <h2 id="zone-table-title">成分明细（2026-11-27）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>名称</th><th>代码</th><th>最新份额</th><th>当日变动</th><th>当日%</th>
+              <th>近5日</th><th>近20日</th><th>较年初</th><th>为年初份额%</th><th>规模</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">上证50ETF华夏</td>
+              <td class="code">510050<i class="ex">沪</i></td>
+              <td>255.95</td>
+              <td class="up">+1.47</td>
+              <td class="up">+0.58%</td>
+              <td class="up">+14.61</td>
+              <td class="up">+132.73</td>
+              <td class="down">-309.94</td>
+              <td>45.23%</td>
+              <td>756.66</td>
+            </tr>
+            <tr class="sub">
+              <td>小计</td><td>1只</td>
+              <td>255.95</td>
+              <td class="up">+1.47</td>
+              <td class="up">+0.58%</td>
+              <td class="up">+14.61</td>
+              <td class="up">+132.73</td>
+              <td class="down">-309.94</td>
+              <td>45.23%</td>
+              <td>756.66</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <section class="block">
+    <h2>口径</h2>
+    <ul>
+        <li>当日变动 = 2026-11-27 份额 − 2026-11-26 份额。当日% = 当日变动 / 上一交易日份额 × 100。</li>
+        <li>近 5 日自 2026-11-20，近 20 日自 2026-10-30，都是最新份额减去起点那天的份额。</li>
+        <li>较年初 = 最新 − 2026-01-05。年初是 2026 年第一个有交易所份额数据的交易日。</li>
+        <li>为年初份额% = 最新 / 年初 × 100，是水平，不是涨跌幅。</li>
+        <li>小计、合计是成分相加，不是平均。规模 = 最新份额 × 当日单位净值。</li>
+        <li>长周期图的专区合计只计入当时已有交易所份额时序的成分；某只基金在时序首日之前不画线。已上市成分若某日缺份额，该日合计留空，不插值。</li>
+        <li>中证1000 专区在 2021-03-30 计入 159845、在 2022-08-04 计入 560010，合计可能因组合范围变化而跳升，不是估算。</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>来源</h2>
+    <ul>
+        <li>份额：上交所 ETF 份额（query.sse.com.cn commonQuery，TOT_VOL 为万份）、深交所 ETF 规模日频表（基金规模为份）。</li>
+        <li>单位净值：天天基金 / 东方财富历史净值。</li>
+        <li>ETF 收盘价：东方财富日 K。159915 在首次建盘时改用腾讯财经未复权日 K，并与东方财富行情收盘价 2.471 核对。规模不用收盘价。</li>
+        <li>指数收盘：东方财富日 K（不复权），并用腾讯财经日 K 核对 2026-11-20 至 11-27。涨跌幅按相邻交易日收盘价计算；K 线振幅字段不用来当涨跌幅。</li>
+        <li>东方财富行情里的「最新份额」对应上一交易日，本页不采用。</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>声明</h2>
+    <p class="disclaimer">份额增减是公开的申购赎回/份额变动。市场常用它作为汇金或国家队动向的参考，但无法确认某一笔增加一定来自汇金。</p>
+    <p>本页不构成任何投资建议。数据更新与抓取时间见页头；这是静态页面，不会在点击后向交易所请求新数据。</p>
+  </section>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
